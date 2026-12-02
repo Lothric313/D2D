@@ -108,20 +108,130 @@
           </div>
         </div>
       </div>
-      <div class="shell services-catalog" id="catalog" inert>
-        <h2 id="catalog-title" tabindex="-1">Каталог</h2>
-        <ul class="catalog-grid">
-          <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Класс D, 1 канал. Мощность RMS: 1 000 Вт при 4 Ом, 2 000 Вт при 2 Ом, 3 000 Вт при 1 Ом."><span class="catalog-art"></span><strong>Моноблок Kicx HeadShot HS1.3000DF</strong><span class="price">17 900 ₽</span></button></li>
-          <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Двухканальные, четырёхканальные и моноусилители."><span class="catalog-art"></span><strong>Усилители</strong><span class="price">3 500 ₽</span></button></li>
-          <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Универсальный, подходит для многих автомобилей."><span class="catalog-art"></span><strong>Генератор WPS 253A</strong><span class="price">10 990 ₽</span></button></li>
-          <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Подходит для Granta, Priora и Niva Travel."><span class="catalog-art"></span><strong>Мультируль на ВАЗ</strong><span class="price">11 990 ₽</span></button></li>
-          <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Процессорные автомагнитолы."><span class="catalog-art"></span><strong>Магнитолы Nakamichi</strong><span class="price">2 500 ₽</span></button></li>
-          <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Android 12.x, восьмиядерный процессор 2,0 ГГц."><span class="catalog-art"></span><strong>Android-магнитола Mekede M300S</strong><span class="price">16 990 ₽</span></button></li>
-          <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Среднечастотные динамики 16,5 см, номинальная мощность 150 Вт."><span class="catalog-art"></span><strong>Эстрадная акустика Kicx LL 6.5 ver.2</strong><span class="price">2 990 ₽</span></button></li>
-          <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="HD-камеры в разных ценовых категориях."><span class="catalog-art"></span><strong>Камеры заднего вида</strong><span class="price">1 400 ₽</span></button></li>
-          <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="300 Вт RMS, максимальная мощность 600 Вт, импеданс 2 + 2 Ом."><span class="catalog-art"></span><strong>Сабвуфер FSD Standart 10″</strong><span class="price">4 700 ₽</span></button></li>
-        </ul>
-        <button class="button button-primary catalog-back" id="catalog-back" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg> К услугам</button>
+      <div class="services-catalog" id="catalog" inert>
+        <div class="catalog-heading">
+          <h2 id="catalog-title" tabindex="-1">Каталог</h2>
+        </div>
+        <div class="catalog-sections" id="catalog-sections">
+          <div class="catalog-section">
+            <button class="catalog-section-toggle" type="button" aria-expanded="false" aria-controls="catalog-amplifiers">Усилители</button>
+            <div class="catalog-section-types" id="catalog-amplifiers" hidden>
+              <div class="catalog-type-list">
+                <button class="button" type="button" data-catalog-type="amplifiers" aria-pressed="false" aria-controls="catalog-products-amplifiers">Все усилители</button>
+                <button class="button" type="button" data-catalog-type="subwoofers" aria-pressed="false" aria-controls="catalog-products-subwoofers">Сабвуферы</button>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-amplifiers" hidden>
+                <ul class="catalog-grid">
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/titan-ta-4-100.png" alt="" loading="lazy" decoding="async"><strong>TITAN TA 4.100</strong><span class="price">5 990 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/airtone-2-1200.png" alt="" loading="lazy" decoding="async"><strong>AIRTONE 2.1200</strong><span class="price">16 790 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/kicx-ll-4-150-v2.png" alt="" loading="lazy" decoding="async"><strong>KICX LL 4.150v2</strong><span class="price">8 800 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/swat-glk-f180d.png" alt="" loading="lazy" decoding="async"><strong>SWAT GLK-F180D</strong><span class="price">10 490 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/colt-scout-1-500.png" alt="" loading="lazy" decoding="async"><strong>COLT Scout 1.500</strong><span class="price">5 900 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Класс D, 1 канал. Мощность RMS: 1 000 Вт при 4 Ом, 2 000 Вт при 2 Ом, 3 000 Вт при 1 Ом."><img class="catalog-art" src="./assets/catalog/kicx-headshot.webp" alt="" loading="lazy" decoding="async"><strong>Моноблок Kicx HeadShot HS1.3000DF</strong><span class="price">17 900 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Двухканальные, четырёхканальные и моноусилители."><img class="catalog-art" src="./assets/catalog/amplifier.webp" alt="" loading="lazy" decoding="async"><strong>Усилители</strong><span class="price">3 500 ₽</span></button></li>
+                </ul>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-subwoofers" hidden>
+                <ul class="catalog-grid">
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/kicx-hs-12-d2.png" alt="" loading="lazy" decoding="async"><strong>KICX HS 12 D2</strong><span class="price">15 990 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/machete-mf-15s-d2.png" alt="" loading="lazy" decoding="async"><strong>MACHETE MF 15S D2</strong><span class="price">11 590 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="300 Вт RMS, максимальная мощность 600 Вт, импеданс 2 + 2 Ом."><img class="catalog-art" src="./assets/catalog/fsd-standart-10.png" alt="" loading="lazy" decoding="async"><strong>FSD STANDART 10 D2</strong><span class="price">4 800 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/dl-audio-gryphon-lite-12-v3.png" alt="" loading="lazy" decoding="async"><strong>DL AUDIO Gryphon Lite 12 V.3</strong><span class="price">7 400 ₽</span></button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-section">
+            <button class="catalog-section-toggle" type="button" aria-expanded="false" aria-controls="catalog-radios">Магнитолы</button>
+            <div class="catalog-section-types" id="catalog-radios" hidden>
+              <div class="catalog-type-list">
+                <button class="button" type="button" data-catalog-type="radios" aria-pressed="false" aria-controls="catalog-products-radios">Процессорные магнитолы</button>
+                <button class="button" type="button" data-catalog-type="android" aria-pressed="false" aria-controls="catalog-products-android">Андроид-магнитолы</button>
+                <button class="button" type="button" data-catalog-type="speakers" aria-pressed="false" aria-controls="catalog-products-speakers">Динамики</button>
+                <button class="button" type="button" data-catalog-type="tweeters" aria-pressed="false" aria-controls="catalog-products-tweeters">Пищалки</button>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-radios" hidden>
+                <ul class="catalog-grid">
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Процессорные автомагнитолы."><img class="catalog-art" src="./assets/catalog/nakamichi-radio.webp" alt="" loading="lazy" decoding="async"><strong>Магнитолы Nakamichi</strong><span class="price">2 500 ₽</span></button></li>
+                </ul>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-android" hidden>
+                <ul class="catalog-grid">
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/teyes-cc4-l-9.png" alt="" loading="lazy" decoding="async"><strong>TEYES CC4L (9″)</strong><span class="price">21 900 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/teyes-cc4-pro-9.png" alt="" loading="lazy" decoding="async"><strong>TEYES CC4 Pro 8/128 (9″)</strong><span class="price">46 900 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/nuca-2xws-9.png" alt="" loading="lazy" decoding="async"><strong>NUCA 2XWS 4/64 (9″)</strong><span class="price">19 000 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/kilowatt-a8-pro-max-9.png" alt="" loading="lazy" decoding="async"><strong>KILOWATT A8 PRO MAX 4/64 (9″)</strong><span class="price">22 500 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/boss-mini-a2-10.png" alt="" loading="lazy" decoding="async"><strong>BOS-MINI A2 4/64 (10″)</strong><span class="price">9 990 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Android 12.x, восьмиядерный процессор 2,0 ГГц."><img class="catalog-art" src="./assets/catalog/mekede-m300s.webp" alt="" loading="lazy" decoding="async"><strong>Android-магнитола Mekede M300S</strong><span class="price">16 990 ₽</span></button></li>
+                </ul>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-speakers" hidden>
+                <ul class="catalog-grid">
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/apocalypse-ap-m61se.png" alt="" loading="lazy" decoding="async"><strong>APOCALYPSE AP-M61SE</strong><span class="price">5 490 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Среднечастотные динамики 16,5 см, номинальная мощность 150 Вт."><img class="catalog-art" src="./assets/catalog/kicx-ll-65.png" alt="" loading="lazy" decoding="async"><strong>KICX LL 6.5v2</strong><span class="price">2 790 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/focal-rse-165.png" alt="" loading="lazy" decoding="async"><strong>FOCAL RSE 165</strong><span class="price">7 490 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/pride-solo-140-65.png" alt="" loading="lazy" decoding="async"><strong>Pride Solo.140 6.5</strong><span class="price">5 450 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/amp-beat-653-v2.png" alt="" loading="lazy" decoding="async"><strong>AMP Beat 653 V2</strong><span class="price">2 800 ₽</span></button></li>
+                </ul>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-tweeters" hidden>
+                <ul class="catalog-grid">
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/fsd-dt-25.png" alt="" loading="lazy" decoding="async"><strong>FSD DT 25</strong><span class="price">1 600 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/colt-q20.png" alt="" loading="lazy" decoding="async"><strong>COLT Scout Q20</strong><span class="price">1 250 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/dl-audio-raven-easy-install-neo.png" alt="" loading="lazy" decoding="async"><strong>DL AUDIO Raven Easy Install Neo Tweeter Ultra Compact</strong><span class="price">3 200 ₽</span></button></li>
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog"><img class="catalog-art" src="./assets/catalog/fsd-tw-104bl.png" alt="" loading="lazy" decoding="async"><strong>FSD TW-T 104 BL</strong><span class="price">1 800 ₽</span></button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-section">
+            <button class="catalog-section-toggle" type="button" aria-expanded="false" aria-controls="catalog-accessories">Аксессуары</button>
+            <div class="catalog-section-types" id="catalog-accessories" hidden>
+              <div class="catalog-type-list">
+                <button class="button" type="button" data-catalog-type="damping" aria-pressed="false" aria-controls="catalog-products-damping">Шумоизоляция</button>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-damping" hidden>
+                <p class="catalog-empty">В этой категории пока нет товаров.</p>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-section">
+            <button class="catalog-section-toggle" type="button" aria-expanded="false" aria-controls="catalog-steering">Автомобильные рули</button>
+            <div class="catalog-section-types" id="catalog-steering" hidden>
+              <div class="catalog-type-list">
+                <button class="button" type="button" data-catalog-type="steering" aria-pressed="false" aria-controls="catalog-products-steering">Все рули</button>
+                <button class="button" type="button" data-catalog-type="cameras" aria-pressed="false" aria-controls="catalog-products-cameras">Камеры заднего вида</button>
+                <button class="button" type="button" data-catalog-type="dashcams" aria-pressed="false" aria-controls="catalog-products-dashcams">Видеорегистраторы</button>
+                <button class="button" type="button" data-catalog-type="alternators" aria-pressed="false" aria-controls="catalog-products-alternators">Генераторы</button>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-steering" hidden>
+                <ul class="catalog-grid">
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Подходит для Granta, Priora и Niva Travel."><img class="catalog-art" src="./assets/catalog/steering-wheel.webp" alt="" loading="lazy" decoding="async"><strong>Мультируль на ВАЗ</strong><span class="price">11 990 ₽</span></button></li>
+                </ul>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-cameras" hidden>
+                <ul class="catalog-grid">
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="HD-камеры в разных ценовых категориях."><img class="catalog-art" src="./assets/catalog/rear-camera.webp" alt="" loading="lazy" decoding="async"><strong>Камеры заднего вида</strong><span class="price">1 400 ₽</span></button></li>
+                </ul>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-dashcams" hidden>
+                <p class="catalog-empty">В этой категории пока нет товаров.</p>
+              </div>
+              <div class="catalog-type-products" id="catalog-products-alternators" hidden>
+                <ul class="catalog-grid">
+                  <li><button class="catalog-item glass" type="button" aria-haspopup="dialog" data-description="Универсальный, подходит для многих автомобилей."><img class="catalog-art" src="./assets/catalog/wps-253a.webp" alt="" loading="lazy" decoding="async"><strong>Генератор WPS 253A</strong><span class="price">10 990 ₽</span></button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="catalog-results-heading" id="catalog-results" hidden>
+          <h3 id="catalog-results-title" tabindex="-1"></h3>
+          <button class="button glass catalog-return" id="catalog-return" type="button">Назад <span class="catalog-return-icon" aria-hidden="true">×</span></button>
+        </div>
+        <div class="catalog-footer">
+          <button class="button button-primary catalog-back" id="catalog-back" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg> К услугам</button>
+        </div>
       </div>
     </section>
 
@@ -134,18 +244,18 @@
           <a class="good-place reveal" href="https://yandex.ru/maps/org/d2d_avtozvuk/96512467292/?ll=38.899777%2C45.076388&amp;z=16.8" target="_blank" rel="noopener noreferrer"><span class="good-place-icon" aria-hidden="true"></span>Хорошее место 2026</a>
         </div>
         <div class="about-photos">
-          <a class="reveal" href="./assets/about-photos/facade.webp">
+          <div class="reveal">
             <img src="./assets/about-photos/facade.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Вход в магазин D2D Автозвук">
-          </a>
-          <a class="reveal" href="./assets/about-photos/amplifiers.webp">
+          </div>
+          <div class="reveal">
             <img src="./assets/about-photos/amplifiers.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Стенд с усилителями">
-          </a>
-          <a class="reveal" href="./assets/about-photos/workshop.webp">
+          </div>
+          <div class="reveal">
             <img src="./assets/about-photos/workshop.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Автомобиль в установочном боксе D2D">
-          </a>
-          <a class="reveal" href="./assets/about-photos/showroom.webp">
+          </div>
+          <div class="reveal">
             <img src="./assets/about-photos/showroom.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Торговый зал с динамиками и усилителями">
-          </a>
+          </div>
         </div>
         <div class="section-copy works-gallery" id="works-gallery"></div>
       </div>
@@ -287,12 +397,16 @@
   <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-name">
     <div class="product-layout">
       <form method="dialog" class="product-close"><button class="button glass" autofocus>Закрыть <span aria-hidden="true">×</span></button></form>
-      <div class="catalog-art product-art"></div>
+      <figure class="product-media" hidden>
+        <img class="product-photo" id="product-photo" alt="" decoding="async">
+      </figure>
       <div class="product-copy">
         <h2 id="product-name"></h2>
         <p class="product-price" id="product-price"></p>
-        <h3>Характеристики</h3>
-        <p id="product-description"></p>
+        <div>
+          <h3>Характеристики</h3>
+          <p id="product-description"></p>
+        </div>
         <h3>Купить</h3>
         <div class="messengers product-messengers">
           <a class="button glass" id="order-telegram" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"/></svg>Telegram</a>

@@ -5,8 +5,8 @@
   gap: clamp(5px, .7vw, 12px);
 }
 
-.about-photos a:first-child { grid-column: 1 / 3; }
-.about-photos a:nth-child(2) { grid-area: 1 / 3 / 3; align-self: end; }
+.about-photos > :first-child { grid-column: 1 / 3; }
+.about-photos > :nth-child(2) { grid-area: 1 / 3 / 3; position: relative; }
 .about-photos img {
   width: 100%;
   height: auto;
@@ -14,16 +14,18 @@
   box-shadow: 0 4px 14px rgb(17 16 17 / 32%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .about-photos a { --reveal-offset: 10px; }
-  .about-photos a:nth-child(2) { --reveal-delay: .06s; }
-  .about-photos a:nth-child(3) { --reveal-delay: .12s; }
-  .about-photos a:nth-child(4) { --reveal-delay: .18s; }
+.about-photos > :nth-child(2) img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .about-photos img { transition: scale .25s var(--ease); }
-  .about-photos a:hover img { scale: 1.035; }
+@media (prefers-reduced-motion: no-preference) {
+  .about-photos > .reveal { --reveal-offset: 10px; }
+  .about-photos > :nth-child(2) { --reveal-delay: .06s; }
+  .about-photos > :nth-child(3) { --reveal-delay: .12s; }
+  .about-photos > :nth-child(4) { --reveal-delay: .18s; }
 }
 
 @media (min-width: 721px) {

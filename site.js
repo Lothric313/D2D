@@ -51,7 +51,222 @@ const servicesStripe = servicesSection.querySelector('.stripe');
 const catalog = document.querySelector('#catalog');
 const catalogOpen = document.querySelector('#catalog-open');
 const catalogTitle = document.querySelector('#catalog-title');
+const catalogBack = catalog.querySelector('#catalog-back');
+const catalogSections = catalog.querySelector('#catalog-sections');
+const catalogRows = [...catalogSections.querySelectorAll('.catalog-section')];
+const catalogResults = catalog.querySelector('#catalog-results');
+const catalogResultsTitle = catalog.querySelector('#catalog-results-title');
+const catalogReturn = catalog.querySelector('#catalog-return');
+let expandedCatalogToggle = null;
+let pinnedCatalogToggle = null;
+let selectedCatalogType = null;
+let catalogReveal = null;
+let catalogProductsFade = null;
+let catalogItemAnimations = [];
+let catalogCollapsedHeight = 0;
+let catalogCollapsedTop = 0;
+let catalogListScroll = null;
+let catalogReturning = false;
+
+function catalogPanel(button) {
+  return document.getElementById(button.getAttribute('aria-controls'));
+}
+
+function setCatalogControl(button, attribute, active) {
+  if (!button) return;
+  button.setAttribute(attribute, String(active));
+  catalogPanel(button).hidden = !active;
+}
+
+function expandCatalogSection(toggle) {
+  if (expandedCatalogToggle === toggle) return;
+  setCatalogControl(expandedCatalogToggle, 'aria-expanded', false);
+  expandedCatalogToggle = toggle;
+  setCatalogControl(toggle, 'aria-expanded', true);
+}
+
+function animateCatalogRow(row, from, to, { offset = 0, reverse = false, fill = 'none' } = {}) {
+  if (reducedMotion.matches || (Math.abs(to - from) < 1 && Math.abs(offset) < 1)) return null;
+  const keyframes = {
+    blockSize: [`${from}px`, `${to}px`],
+    minBlockSize: ['0px', '0px'],
+  };
+  if (Math.abs(offset) >= 1) {
+    keyframes.translate = reverse ? ['0 0', `0 ${offset}px`] : [`0 ${offset}px`, '0 0'];
+  }
+  return row.animate(keyframes, { duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)', fill });
+}
+
+function fadeCatalogOut(element) {
+  if (reducedMotion.matches) return null;
+  return element.animate({ opacity: [getComputedStyle(element).opacity, 0] }, {
+    duration: 120, easing: 'ease-out', fill: 'forwards',
+  });
+}
+
+function revealCatalogItems(panel) {
+  if (reducedMotion.matches) return [];
+  return [...panel.querySelectorAll('.catalog-grid > li, .catalog-empty')].map((item, index) =>
+    item.animate({ opacity: [0, 1], translate: ['0 6px', '0 0'] }, {
+      duration: 160, delay: Math.min(index * 28, 180), easing: 'ease-out', fill: 'backwards',
+    })
+  );
+}
+
+function showCatalogRowsBehind(row) {
+  const background = document.createElement('div');
+  background.className = 'catalog-return-background';
+  background.setAttribute('aria-hidden', 'true');
+  background.inert = true;
+  for (const original of catalogRows) {
+    const copy = original.cloneNode(true);
+    copy.classList.remove('is-showing-products');
+    copy.style.removeProperty('--catalog-row-top');
+    copy.querySelector('.catalog-section-toggle').hidden = false;
+    copy.querySelectorAll('.catalog-results-heading, .catalog-footer').forEach((element) => element.remove());
+    copy.querySelectorAll('.catalog-type-products').forEach((element) => { element.hidden = true; });
+    copy.querySelectorAll('[data-catalog-type]').forEach((element) => element.setAttribute('aria-pressed', 'false'));
+    copy.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+    background.append(copy);
+  }
+  const scrollOffset = window.scrollY - (catalogListScroll ?? window.scrollY);
+  background.style.translate = `0 ${scrollOffset}px`;
+  catalogSections.prepend(background);
+  return background;
+}
+
+function showCatalogProducts(type) {
+  const previousRow = selectedCatalogType?.closest('.catalog-section');
+  const selectedRow = type?.closest('.catalog-section');
+  const start = selectedRow?.getBoundingClientRect();
+  catalogReveal?.cancel();
+  catalogReveal = null;
+  catalogProductsFade?.cancel();
+  catalogProductsFade = null;
+  catalogItemAnimations.forEach((animation) => animation.cancel());
+  catalogItemAnimations = [];
+  setCatalogControl(selectedCatalogType, 'aria-pressed', false);
+  selectedCatalogType = type;
+  setCatalogControl(type, 'aria-pressed', true);
+
+  if (previousRow && previousRow !== selectedRow) {
+    previousRow.classList.remove('is-showing-products');
+    previousRow.style.removeProperty('--catalog-row-top');
+    previousRow.querySelector('.catalog-section-toggle').hidden = false;
+  }
+  catalogResults.hidden = !selectedRow;
+  if (!selectedRow) {
+    catalogListScroll = null;
+    return;
+  }
+  if (selectedRow !== previousRow) {
+    catalogCollapsedHeight = start.height;
+    catalogCollapsedTop = start.top;
+    catalogListScroll = selectedRow === catalogRows[0] ? null : window.scrollY;
+    const toggle = selectedRow.querySelector('.catalog-section-toggle');
+    toggle.hidden = true;
+    catalogResultsTitle.textContent = toggle.textContent.trim();
+    selectedRow.prepend(catalogResults);
+    selectedRow.classList.add('is-showing-products');
+    if (catalogListScroll !== null) {
+      servicesSection.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    selectedRow.style.setProperty('--catalog-row-top', `${selectedRow.getBoundingClientRect().top}px`);
+  }
+  const end = selectedRow.getBoundingClientRect();
+  catalogReveal = animateCatalogRow(selectedRow, start.height, end.height, {
+    offset: Math.max(0, start.top - end.top), fill: 'backwards',
+  });
+  catalogItemAnimations = revealCatalogItems(catalogPanel(type));
+}
+
+for (const row of catalogRows) {
+  const toggle = row.querySelector('.catalog-section-toggle');
+  const types = catalogPanel(toggle);
+  row.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse' || selectedCatalogType || catalog.inert) return;
+    if (catalogSections.querySelector('[data-catalog-type]:focus-visible')) return;
+    expandCatalogSection(toggle);
+  });
+  row.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse' || selectedCatalogType || catalog.inert) return;
+    if (expandedCatalogToggle !== toggle || types.querySelector(':focus-visible')) return;
+    expandCatalogSection(pinnedCatalogToggle);
+  });
+}
+
+function isCatalogMouseClick(event) {
+  return event.pointerType === 'mouse'
+    || (!event.pointerType && event.detail > 0 && matchMedia('(hover: hover)').matches);
+}
+
+catalogSections.addEventListener('click', async (event) => {
+  if (catalogReturning) return;
+  const toggle = event.target.closest('.catalog-section-toggle');
+  if (toggle) {
+    if (isCatalogMouseClick(event)) return;
+    const collapse = !selectedCatalogType && toggle === pinnedCatalogToggle;
+    if (selectedCatalogType) showCatalogProducts(null);
+    pinnedCatalogToggle = collapse ? null : toggle;
+    expandCatalogSection(pinnedCatalogToggle);
+    return;
+  }
+  const type = event.target.closest('[data-catalog-type]');
+  if (!type) return;
+  if (type === selectedCatalogType) {
+    catalogProductsFade?.cancel();
+    catalogProductsFade = null;
+    return;
+  }
+  const enteringResults = !selectedCatalogType;
+  if (!enteringResults) {
+    const fade = fadeCatalogOut(catalogPanel(selectedCatalogType));
+    catalogProductsFade?.cancel();
+    catalogProductsFade = fade;
+    if (fade) await Promise.allSettled([fade.finished]);
+    if (catalogProductsFade !== fade || catalogReturning || catalog.inert) return;
+  }
+  showCatalogProducts(type);
+  if (enteringResults) catalogResultsTitle.focus({ preventScroll: true });
+});
+
+catalogReturn.addEventListener('click', async (event) => {
+  const type = selectedCatalogType;
+  if (!type || catalogReturning) return;
+  catalogReturning = true;
+  const row = type.closest('.catalog-section');
+  const from = row.getBoundingClientRect();
+  catalogReveal?.cancel();
+  const background = showCatalogRowsBehind(row);
+  const animation = animateCatalogRow(row, from.height, catalogCollapsedHeight, {
+    offset: catalogCollapsedTop - from.top,
+    reverse: true,
+    fill: 'both',
+  });
+  catalogReveal = animation;
+  const productsFade = fadeCatalogOut(catalogPanel(type));
+  catalogProductsFade?.cancel();
+  catalogProductsFade = productsFade;
+  const buttonFade = fadeCatalogOut(catalogReturn);
+  const animations = [animation, productsFade, buttonFade].filter(Boolean);
+  if (animations.length) await Promise.allSettled(animations.map((effect) => effect.finished));
+  catalogReturning = false;
+  buttonFade?.cancel();
+  if (catalogReveal !== animation || catalog.inert) {
+    background.remove();
+    productsFade?.cancel();
+    return;
+  }
+  pinnedCatalogToggle = isCatalogMouseClick(event) ? null : expandedCatalogToggle;
+  const listScroll = catalogListScroll;
+  showCatalogProducts(null);
+  if (listScroll !== null) window.scrollTo({ top: listScroll, behavior: 'instant' });
+  background.remove();
+  type.focus({ preventScroll: true });
+});
 const productDialog = document.querySelector('#product-dialog');
+const productPhoto = document.querySelector('#product-photo');
+const productMedia = productPhoto.parentElement;
 const maxDialog = document.querySelector('#max-dialog');
 const maxPhone = document.querySelector('#max-phone');
 const maxStatus = document.querySelector('#max-status');
@@ -63,6 +278,11 @@ let catalogTransitioning = false;
 async function setCatalog(open) {
   if (catalogTransitioning || open === servicesSection.classList.contains('is-catalog-open')) return;
   catalogTransitioning = true;
+  if (open) {
+    pinnedCatalogToggle = null;
+    showCatalogProducts(null);
+    expandCatalogSection(null);
+  }
   servicesLayout.inert = true;
   catalog.inert = true;
   servicesSection.classList.add('is-catalog-moving');
@@ -70,7 +290,7 @@ async function setCatalog(open) {
   servicesSection.classList.toggle('is-catalog-open', open);
   refreshLayout();
 
-  const slides = [servicesLayout, servicesStripe].flatMap((panel) => panel.getAnimations());
+  const slides = [servicesLayout, servicesStripe, catalog].flatMap((panel) => panel.getAnimations());
   await Promise.allSettled(slides.map((animation) => animation.finished));
 
   servicesSection.classList.remove('is-catalog-moving');
@@ -85,19 +305,45 @@ async function setCatalog(open) {
 
 catalogOpen.hidden = false;
 catalogOpen.addEventListener('click', () => setCatalog(true));
-document.querySelector('#catalog-back').addEventListener('click', () => setCatalog(false));
-catalog.querySelectorAll('.catalog-item').forEach((item, index) => {
-  item.style.setProperty('--item-index', index);
-});
+catalogBack.addEventListener('click', () => setCatalog(false));
+
+function hideProductPhoto() {
+  productMedia.hidden = true;
+  productPhoto.removeAttribute('src');
+}
+
+function markMissingCatalogPhoto(photo) {
+  const placeholder = document.createElement('span');
+  placeholder.className = 'catalog-art catalog-art-empty';
+  placeholder.textContent = 'Фото недоступно';
+  photo.replaceWith(placeholder);
+}
+
+productPhoto.addEventListener('error', hideProductPhoto);
+for (const photo of catalog.querySelectorAll('img.catalog-art')) {
+  photo.addEventListener('error', () => markMissingCatalogPhoto(photo), { once: true });
+  if (photo.complete && !photo.naturalWidth) markMissingCatalogPhoto(photo);
+}
+
 catalog.addEventListener('click', (event) => {
   const item = event.target.closest('.catalog-item');
-  if (!item) return;
+  if (!item || catalogReturning || catalogProductsFade) return;
 
   const name = item.querySelector('strong').textContent;
   const price = item.querySelector('.price').textContent;
   document.querySelector('#product-name').textContent = name;
   document.querySelector('#product-price').textContent = price;
-  document.querySelector('#product-description').textContent = item.dataset.description;
+  const description = document.querySelector('#product-description');
+  description.textContent = item.dataset.description || '';
+  description.parentElement.hidden = !item.dataset.description;
+  const photo = item.querySelector('img.catalog-art');
+  if (photo) {
+    productMedia.hidden = false;
+    productPhoto.src = photo.src;
+    productPhoto.alt = name;
+  } else {
+    hideProductPhoto();
+  }
   const draft = encodeURIComponent(`Здравствуйте! Хочу приобрести «${name}».\nЦена: ${price}.\nПодскажите, пожалуйста, есть ли в наличии?`);
   orderTelegram.href = `https://t.me/D2D_avtozvuk?text=${draft}`;
   orderWhatsApp.href = `https://wa.me/${phoneNumber}?text=${draft}`;
@@ -300,7 +546,7 @@ function refreshLayout() {
 
 function smoothWheel(event) {
   cancelSectionJump();
-  if (event.target.closest?.('dialog')) {
+  if (event.target.closest?.('dialog, .services-catalog')) {
     wheel = null;
     return;
   }

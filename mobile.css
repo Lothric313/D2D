@@ -133,7 +133,26 @@
   .service-body { padding-inline: 16px 20px; }
   .catalog-open, .catalog-back { width: 100%; }
   .catalog-heading { padding-block-start: 20px; }
-  .catalog-return { inline-size: 149px; }
+  .catalog-sections { display: flex; flex-direction: column; }
+  .catalog-section:where(:not([hidden]):has(> .catalog-section-toggle:not([hidden]))) {
+    display: block;
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+  .catalog-section-toggle { min-height: max(64px, calc((100svh - 200px) / 4)); cursor: pointer; }
+  .catalog-section-toggle:not([hidden]) + .catalog-section-types[hidden] { display: none; }
+  .catalog-results-heading:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 8px;
+  }
+  .catalog-return {
+    inline-size: auto;
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
   .catalog-type-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-flow: row;

@@ -67,6 +67,20 @@ let catalogCollapsedHeight = 0;
 let catalogCollapsedTop = 0;
 let catalogListScroll = null;
 let catalogReturning = false;
+const mobileCatalog = matchMedia('(max-width: 720px), (max-width: 960px) and (max-height: 520px) and (hover: none) and (pointer: coarse)');
+
+function closeMobileCatalogSection() {
+  for (const type of catalogSections.querySelectorAll('[data-catalog-type]')) {
+    setCatalogControl(type, 'aria-pressed', false);
+  }
+  pinnedCatalogToggle = null;
+  expandCatalogSection(null);
+}
+
+mobileCatalog.addEventListener('change', () => {
+  if (selectedCatalogType) showCatalogProducts(null);
+  closeMobileCatalogSection();
+});
 
 function catalogPanel(button) {
   return document.getElementById(button.getAttribute('aria-controls'));
@@ -162,7 +176,7 @@ function showCatalogProducts(type) {
   if (selectedRow !== previousRow) {
     catalogCollapsedHeight = start.height;
     catalogCollapsedTop = start.top;
-    catalogListScroll = selectedRow === catalogRows[0] ? null : window.scrollY;
+    catalogListScroll = selectedRow === catalogRows[0] && !mobileCatalog.matches ? null : window.scrollY;
     const toggle = selectedRow.querySelector('.catalog-section-toggle');
     toggle.hidden = true;
     catalogResultsTitle.textContent = toggle.textContent.trim();
@@ -184,12 +198,12 @@ for (const row of catalogRows) {
   const toggle = row.querySelector('.catalog-section-toggle');
   const types = catalogPanel(toggle);
   row.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse' || selectedCatalogType || catalog.inert) return;
+    if (mobileCatalog.matches || event.pointerType !== 'mouse' || selectedCatalogType || catalog.inert) return;
     if (catalogSections.querySelector('[data-catalog-type]:focus-visible')) return;
     expandCatalogSection(toggle);
   });
   row.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'mouse' || selectedCatalogType || catalog.inert) return;
+    if (mobileCatalog.matches || event.pointerType !== 'mouse' || selectedCatalogType || catalog.inert) return;
     if (expandedCatalogToggle !== toggle || types.querySelector(':focus-visible')) return;
     expandCatalogSection(pinnedCatalogToggle);
   });
@@ -204,6 +218,11 @@ catalogSections.addEventListener('click', async (event) => {
   if (catalogReturning) return;
   const toggle = event.target.closest('.catalog-section-toggle');
   if (toggle) {
+    if (mobileCatalog.matches) {
+      pinnedCatalogToggle = pinnedCatalogToggle === toggle ? null : toggle;
+      expandCatalogSection(pinnedCatalogToggle);
+      return;
+    }
     if (isCatalogMouseClick(event)) return;
     const collapse = !selectedCatalogType && toggle === pinnedCatalogToggle;
     if (selectedCatalogType) showCatalogProducts(null);
@@ -235,6 +254,23 @@ catalogReturn.addEventListener('click', async (event) => {
   if (!type || catalogReturning) return;
   catalogReturning = true;
   const row = type.closest('.catalog-section');
+  if (mobileCatalog.matches) {
+    const listScroll = catalogListScroll;
+    const fade = fadeCatalogOut(row);
+    if (fade) await fade.finished;
+    catalogReturning = false;
+    if (!catalog.inert && selectedCatalogType === type) {
+      showCatalogProducts(null);
+      closeMobileCatalogSection();
+      row.querySelector('.catalog-section-toggle').focus({ preventScroll: true });
+      if (fade) catalogSections.animate({ opacity: [0, 1] }, { duration: 180, easing: 'ease-out' });
+      if (listScroll !== null && Math.abs(window.scrollY - listScroll) >= 1) {
+        window.scrollTo({ top: listScroll, behavior: fade ? 'smooth' : 'instant' });
+      }
+    }
+    fade?.cancel();
+    return;
+  }
   const from = row.getBoundingClientRect();
   catalogReveal?.cancel();
   const background = showCatalogRowsBehind(row);
@@ -279,9 +315,8 @@ async function setCatalog(open) {
   if (catalogTransitioning || open === servicesSection.classList.contains('is-catalog-open')) return;
   catalogTransitioning = true;
   if (open) {
-    pinnedCatalogToggle = null;
     showCatalogProducts(null);
-    expandCatalogSection(null);
+    closeMobileCatalogSection();
   }
   servicesLayout.inert = true;
   catalog.inert = true;
